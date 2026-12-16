@@ -40,7 +40,6 @@ export default function ProjectsPage() {
                   tags={project.technologies}
                   image={project.image}
                   video={project.video}
-                  liveUrl={"liveUrl" in project ? project.liveUrl : undefined}
                   links={project.links}
                 />
               </BlurFade>
