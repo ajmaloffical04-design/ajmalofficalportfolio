@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { paginate, normalizePage } from "@/lib/pagination";
 import { ChevronRight } from "lucide-react";
-import { HoverFeatureCards, type HoverFeatureCard } from "@/components/ui/hover-feature-cards";
 import AchievementsSection from "@/components/section/achievements-section";
 
 export const metadata: Metadata = {
@@ -65,14 +64,69 @@ export default async function BlogPage({
       {paginatedPosts.length > 0 ? (
         <>
           <BlurFade delay={BLUR_FADE_DELAY * 2}>
-            <div className="flex flex-col gap-5 mt-6">
-              <HoverFeatureCards
-                items={paginatedPosts.map((post) => ({
-                  name: post.title,
-                  description: post.publishedAt,
-                  href: `/blog/${post._meta.path.replace(/\.mdx$/, "")}`,
-                }))}
-              />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
+              {paginatedPosts[0] && (
+                <Link
+                  href={`/blog/${paginatedPosts[0]._meta.path.replace(/\.mdx$/, "")}`}
+                  className="lg:col-span-7 group relative flex flex-col justify-end min-h-[340px] rounded-2xl overflow-hidden border border-border bg-muted"
+                >
+                  {paginatedPosts[0].image && (
+                    <img
+                      src={paginatedPosts[0].image}
+                      alt={paginatedPosts[0].title}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
+                  <div className="relative z-10 p-6 flex flex-col gap-3">
+                    <span className="inline-flex items-center gap-1.5 w-fit rounded-full bg-white/90 text-black px-3 py-1 text-xs font-medium">
+                      <span className="size-2 rounded-full bg-amber-700" />
+                      Article
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-semibold text-white leading-snug">
+                      {paginatedPosts[0].title}
+                    </h2>
+                    <span className="text-xs text-white/80">
+                      {paginatedPosts[0].publishedAt}
+                    </span>
+                  </div>
+                </Link>
+              )}
+
+              {paginatedPosts.length > 1 && (
+                <div className="lg:col-span-5 flex flex-col gap-4">
+                  <h2 className="text-lg font-semibold tracking-tight">Latest post</h2>
+                  <div className="flex flex-col gap-4">
+                    {paginatedPosts.slice(1).map((post) => (
+                      <Link
+                        key={post._meta.path}
+                        href={`/blog/${post._meta.path.replace(/\.mdx$/, "")}`}
+                        className="group flex items-center gap-3.5 rounded-xl p-1.5 -m-1.5 hover:bg-accent/50 transition-colors"
+                      >
+                        <div className="size-16 shrink-0 rounded-xl overflow-hidden bg-muted border border-border">
+                          {post.image ? (
+                            <img
+                              src={post.image}
+                              alt={post.title}
+                              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-gradient-to-br from-muted to-muted-foreground/20" />
+                          )}
+                        </div>
+                        <div className="flex flex-col gap-1 min-w-0">
+                          <h3 className="text-sm font-medium leading-snug line-clamp-2 group-hover:underline">
+                            {post.title}
+                          </h3>
+                          <span className="text-xs text-muted-foreground">
+                            {post.publishedAt}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </BlurFade>
 

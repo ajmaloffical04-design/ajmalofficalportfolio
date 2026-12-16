@@ -1,4 +1,5 @@
 import { Icons } from "@/components/icons";
+import workProjects from "./work-projects.json";
 import { HomeIcon, NotebookIcon, FolderIcon } from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
@@ -42,8 +43,8 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/blog", icon: NotebookIcon, label: "Blog" },
     { href: "/projects", icon: FolderIcon, label: "Projects" },
+    { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
     email: "hello@example.com",
@@ -148,326 +149,35 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "Uventer",
-      href: "#",
-      dates: "2025 - Present",
-      active: true,
-      description:
-        "I developed and launched Uventer, a localized event platform focused on corporate events and collaborative ticket booking experiences. The app helps organizers manage events efficiently while providing users with a seamless booking experience.",
-      technologies: [
-        "Flutter",
-        "Next.js",
-        "TailwindCSS",
-        "Supabase",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://uventerevents.com/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "App",
-          href: "https://uventerevents.com/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/Kitemediaconcept-code/uventer",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/uventer.png",
-      video: "",
-    },
-    {
-      title: "Health Care",
-      href: "#",
+      title: "Vogue Resort Stay",
+      href: "https://vogue-resort-stay-com.walfetappsandweb.workers.dev/",
       dates: "",
       active: true,
-      description:
-        "A comprehensive healthcare website providing medical services information, doctor appointments, and patient care details.",
-      technologies: [
-        "WordPress",
-        "Elementor",
-        "PHP",
-      ],
-      links: [],
-      image: "/health care.png",
-      video: "",
+      description: "Luxury resort & stay booking experience.",
+      technologies: ["hospitality"],
+      links: [] as { type: string; href: string; icon: React.ReactNode }[],
+      image: "",
+      video: "/vogue-resort-stay.webm",
     },
-    {
-      title: "Zerci",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "A clothing brand e-commerce platform featuring modern aesthetics and a smooth shopping experience.",
-      technologies: [
-        "Next.js",
-        "TailwindCSS",
-        "CMS",
-      ],
-      links: [],
-      image: "/zerci.png",
-      video: "",
-    },
-    {
-      title: "Regal Avenue",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "USA-based diamond jewellery e-commerce project with an elegant design and custom shopping features.",
-      technologies: [
-        "Shopify CMS",
-        "HTML",
-        "CSS",
-      ],
-      links: [],
-      image: "/regal avenue.png",
-      video: "",
-    },
-    {
-      title: "ZTK Tyers",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "An e-commerce platform for high-performance tires and wheels, featuring advanced product filtering and a sleek, modern interface.",
-      technologies: [
-        "Shopify",
-        "E-commerce",
-        "Web Design",
-      ],
-      links: [],
-      image: "/ztktyers.png",
-      video: "",
-    },
-    {
-      title: "Veeserve",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "A comprehensive visa consultancy website offering seamless guidance, appointment booking, and resources for global travel visas.",
-      technologies: [
-        "Next.js",
-        "TailwindCSS",
-        "CMS",
-      ],
-      links: [],
-      image: "/veeserve.png",
-      video: "",
-    },
-    {
-      title: "Thahani Organic",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "A beautiful e-commerce store for pure organic henna and hair care products, designed with an earthy and natural aesthetic.",
-      technologies: [
-        "WordPress",
-        "WooCommerce",
-        "Elementor",
-      ],
-      links: [],
-      image: "/thahaniorganic.png",
-      video: "",
-    },
-    {
-      title: "Hillwood",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "India's First Treated Hardwood Brand website. A corporate site showcasing premium treated wood products with a rustic aesthetic.",
-      technologies: [
-        "WordPress",
-        "Elementor",
-        "Web Design",
-      ],
-      links: [],
-      image: "/hillwood.png",
-      video: "",
-    },
-    {
-      title: "Haya Diamonds",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "An elegant e-commerce jewelry store highlighting signature diamond collections and beautiful craftsmanship.",
-      technologies: [
-        "Shopify",
-        "TailwindCSS",
-        "E-commerce",
-      ],
-      links: [],
-      image: "/haya diamonds.png",
-      video: "",
-    },
-    {
-      title: "Prestige Packs",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "Corporate website for UAE's top disposable packaging manufacturer, featuring a B2B product catalog and modern layout.",
-      technologies: [
-        "Next.js",
-        "TailwindCSS",
-        "React",
-      ],
-      links: [],
-      image: "/presitsage packs.png",
-      video: "",
-    },
-    {
-      title: "Aura Interactive",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "A highly interactive, modern website for a future-facing tech company featuring 3D visuals and dynamic scroll animations.",
-      technologies: [
-        "React",
-        "Three.js",
-        "Framer Motion",
-      ],
-      links: [],
-      image: "/aura interactive.png",
-      video: "",
-    },
-    {
-      title: "Flexifold",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "Corporate website for a renowned fabrication company, emphasizing high-quality aesthetic design and modern interior architecture.",
-      technologies: [
-        "WordPress",
-        "Elementor",
-        "Web Design",
-      ],
-      links: [],
-      image: "/flexifold.png",
-      video: "",
-    },
-    {
-      title: "Green Cape",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "A comprehensive website for a leading uniform manufacturer and workwear supplier based in Qatar.",
-      technologies: [
-        "Next.js",
-        "TailwindCSS",
-        "React",
-      ],
-      links: [],
-      image: "/greencape.png",
-      video: "",
-    },
-    {
-      title: "NAATSCORP",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "A corporate website representing independence and dignity, featuring elegant layouts and professional styling.",
-      technologies: [
-        "WordPress",
-        "Elementor",
-        "Web Design",
-      ],
-      links: [],
-      image: "/naatscrop.png",
-      video: "",
-    },
-    {
-      title: "Naipunya",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "An e-commerce platform for pure, natural, and trusted ayurvedic essentials and cold-pressed oils.",
-      technologies: [
-        "Shopify",
-        "E-commerce",
-        "Web Design",
-      ],
-      links: [],
-      image: "/naipuniyaessentials.png",
-      video: "",
-    },
-    {
-      title: "Hitech MI",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "Corporate platform showcasing 25 years of industry expertise in manufacturing cabinets, enclosures, and kiosks.",
-      technologies: [
-        "React",
-        "TailwindCSS",
-        "Web Design",
-      ],
-      links: [],
-      image: "/hitechmi.png",
-      video: "",
-    },
-    {
-      title: "HeadX Future 2.0",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "A dynamic event and ticketing platform for a futuristic tech conference, featuring speaker profiles and schedule layouts.",
-      technologies: [
-        "Next.js",
-        "Event Management",
-        "React",
-      ],
-      links: [],
-      image: "/headxticket booking.jpeg",
-      video: "",
-    },
-    {
-      title: "Horizon Cargo Solutions",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "Explore the future of cargo logistics. Real-time tracking, intelligent routing, and global freight solutions powered by advanced technology.",
-      technologies: [
-        "React",
-        "TailwindCSS",
-        "Next.js",
-      ],
-      links: [],
-      image: "/horizon.png",
-      video: "",
-    },
-    {
-      title: "Walfet",
-      href: "#",
-      dates: "",
-      active: true,
-      description:
-        "A design and technology studio building digital products from zero to launch. Specializes in modern web development and mini-apps.",
-      technologies: [
-        "React",
-        "Web Design",
-        "UI/UX",
-      ],
-      links: [],
-      image: "/walfetweb.png",
-      video: "",
-    }
+    ...workProjects
+      .filter((item) => item.title !== "Uventer Events")
+      .map((item) => {
+        const resolveAsset = (url?: string) =>
+          url && url.startsWith("/assets/")
+            ? `https://raw.githubusercontent.com/ajmaloffical04-design/walfet/main/public${url}`
+            : url || "";
+        return {
+          title: item.title,
+          href: "#",
+          dates: "",
+          active: true,
+          description: item.description,
+          technologies: [item.categoryId],
+          links: [] as { type: string; href: string; icon: React.ReactNode }[],
+          image: resolveAsset(item.image),
+          video: resolveAsset((item as { video?: string }).video),
+        };
+      }),
   ],
   hackathons: [
     {
