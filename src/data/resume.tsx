@@ -41,7 +41,7 @@ export const DATA = {
   description:
     "Designing and developing aesthetic web & app experiences with clean code",
   summary:
-    "I’m Ajmal Ameen, a web and app developer based in Calicut, specializing in e-commerce development and modern user experiences. I focus on building customized interfaces, implementing innovative solutions, and creating seamless digital products through effective collaboration with designers and project managers.",
+    "Web and app developer based in Calicut, specializing in e-commerce and modern user experiences. Focused on building clean interfaces and seamless digital products.",
   avatarUrl: portfolioConfig.avatarUrl,
   skills: portfolioConfig.skills.map((name) => ({
     name,
