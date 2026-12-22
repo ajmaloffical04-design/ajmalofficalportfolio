@@ -1,6 +1,7 @@
 import { Icons } from "@/components/icons";
 import workProjects from "./work-projects.json";
-import { HomeIcon, NotebookIcon, FolderIcon } from "lucide-react";
+import { HomeIcon, NotebookIcon, FolderIcon, Code2 } from "lucide-react";
+import portfolioConfig from "./portfolio-config.json";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
 import { Typescript } from "@/components/ui/svgs/typescript";
@@ -15,6 +16,22 @@ import { Csharp } from "@/components/ui/svgs/csharp";
 import { Shopify } from "@/components/ui/svgs/shopify";
 import { Wordpress } from "@/components/ui/svgs/wordpress";
 
+const SKILL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  React: ReactLight,
+  "Next.js": NextjsIconDark,
+  Typescript: Typescript,
+  "Node.js": Nodejs,
+  Python: Python,
+  Go: Golang,
+  Postgres: Postgresql,
+  Docker: Docker,
+  Kubernetes: Kubernetes,
+  Java: Java,
+  "C++": Csharp,
+  Shopify: Shopify,
+  WordPress: Wordpress,
+};
+
 export const DATA = {
   name: "Ajmal",
   initials: "A",
@@ -25,22 +42,11 @@ export const DATA = {
     "Designing and developing aesthetic web & app experiences with clean code",
   summary:
     "I’m Ajmal Ameen, a web and app developer based in Calicut, specializing in e-commerce development and modern user experiences. I focus on building customized interfaces, implementing innovative solutions, and creating seamless digital products through effective collaboration with designers and project managers.",
-  avatarUrl: "/me.png",
-  skills: [
-    { name: "React", icon: ReactLight },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "Typescript", icon: Typescript },
-    { name: "Node.js", icon: Nodejs },
-    { name: "Python", icon: Python },
-    { name: "Go", icon: Golang },
-    { name: "Postgres", icon: Postgresql },
-    { name: "Docker", icon: Docker },
-    { name: "Kubernetes", icon: Kubernetes },
-    { name: "Java", icon: Java },
-    { name: "C++", icon: Csharp },
-    { name: "Shopify", icon: Shopify },
-    { name: "WordPress", icon: Wordpress },
-  ],
+  avatarUrl: portfolioConfig.avatarUrl,
+  skills: portfolioConfig.skills.map((name) => ({
+    name,
+    icon: SKILL_ICONS[name] ?? Code2,
+  })),
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/projects", icon: FolderIcon, label: "Projects" },
